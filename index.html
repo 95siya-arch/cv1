@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVCraft — Free Professional CV Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&family=Lora:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--slate:#1e2d3d;--accent:#3b7dd8;--accent-dark:#2563b0;--gold:#d4a843;--surface:#f7f8fa;--border:#e2e5ea;--muted:#6b7280;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--surface);color:var(--ink);}
+
+/* NAV */
+nav{background:var(--slate);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200;box-shadow:0 1px 16px rgba(0,0,0,0.18);}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand-mark{width:34px;height:34px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:white;}
+.brand-name{font-family:'Cormorant Garamond',serif;color:white;font-size:1.45rem;font-weight:700;}
+.brand-name em{font-style:normal;color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:24px;}
+.nav-right a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+.nav-right a:hover{color:white;}
+.free-tag{background:rgba(212,168,67,0.2);border:1px solid rgba(212,168,67,0.45);color:var(--gold);font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:20px;}
+
+/* TRUST BAR */
+.trust-bar{background:white;border-bottom:1px solid var(--border);padding:11px 5%;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--muted);font-weight:500;}
+.trust-item span{color:var(--accent);font-weight:700;}
+
+/* BUILDER */
+.builder{display:grid;grid-template-columns:420px 1fr;min-height:calc(100vh - 100px);}
+
+/* FORM PANEL */
+.form-panel{background:white;border-right:1px solid var(--border);overflow-y:auto;max-height:calc(100vh - 100px);position:sticky;top:100px;display:flex;flex-direction:column;}
+.form-header{padding:20px 24px 0;flex-shrink:0;}
+.form-header h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--slate);margin-bottom:14px;}
+.tabs{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:3px;}
+.tab{flex:1;padding:7px 3px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:0.7rem;font-weight:500;color:var(--muted);transition:all 0.2s;font-family:'Inter',sans-serif;white-space:nowrap;}
+.tab.active{background:white;color:var(--slate);box-shadow:0 1px 5px rgba(0,0,0,0.08);font-weight:600;}
+.form-body{padding:18px 24px 12px;flex:1;overflow-y:auto;}
+.form-group{margin-bottom:14px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+label{display:block;font-size:0.7rem;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em;}
+input,textarea,select{width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:6px;font-size:0.85rem;font-family:'Inter',sans-serif;color:var(--ink);background:var(--surface);transition:all 0.2s;outline:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);background:white;box-shadow:0 0 0 3px rgba(59,125,216,0.08);}
+textarea{resize:vertical;min-height:72px;line-height:1.6;}
+.entry-card{border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;background:var(--surface);position:relative;}
+.remove-btn{position:absolute;top:9px;right:9px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.85rem;transition:color 0.2s;}
+.remove-btn:hover{color:#dc2626;}
+.add-btn{width:100%;padding:8px;border:1.5px dashed var(--border);background:none;border-radius:6px;font-size:0.78rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,125,216,0.04);border-style:solid;}
+.section-divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* TEMPLATE PICKER */
+.tpl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.tpl-opt{border:2px solid var(--border);border-radius:8px;padding:5px;cursor:pointer;text-align:center;transition:all 0.2s;background:white;}
+.tpl-opt:hover{border-color:#93b4e8;}
+.tpl-opt.selected{border-color:var(--accent);background:rgba(59,125,216,0.05);}
+.tpl-thumb{height:52px;border-radius:4px;margin-bottom:5px;overflow:hidden;position:relative;}
+.tpl-opt span{font-size:0.6rem;font-weight:600;color:var(--muted);display:block;line-height:1.2;}
+.tpl-opt.selected span{color:var(--accent);}
+
+/* DOWNLOAD BAR */
+.download-bar{padding:14px 24px;border-top:1px solid var(--border);background:white;flex-shrink:0;}
+.dl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dl-pdf{width:100%;padding:11px;background:var(--slate);color:white;border:none;border-radius:7px;font-size:0.87rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.dl-pdf:hover{background:var(--accent);}
+.dl-word{width:100%;padding:11px;background:#1a56db;color:white;border:none;border-radius:7px;font-size:0.87rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.dl-word:hover{background:#1e40af;}
+.free-note{text-align:center;font-size:0.68rem;color:var(--muted);margin-top:8px;}
+
+/* PREVIEW PANEL */
+.preview-panel{background:#d8dde6;padding:28px 32px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;}
+.preview-bar{width:100%;max-width:700px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.preview-bar p{font-size:0.7rem;font-weight:600;color:#7a8494;text-transform:uppercase;letter-spacing:0.08em;}
+.preview-actions{display:flex;gap:7px;}
+.pv-pdf{padding:8px 16px;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;background:var(--slate);color:white;border:none;transition:all 0.2s;}
+.pv-pdf:hover{background:var(--accent);}
+.pv-word{padding:8px 16px;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;background:#1a56db;color:white;border:none;transition:all 0.2s;}
+.pv-word:hover{background:#1e40af;}
+
+/* CV BASE */
+.cv-paper{width:100%;max-width:700px;background:white;box-shadow:0 8px 48px rgba(0,0,0,0.16);border-radius:2px;overflow:hidden;transition:all 0.3s;}
+
+/* ════════════════════════════════════════
+   20 STRUCTURALLY DISTINCT TEMPLATES
+════════════════════════════════════════ */
+
+/* T1 — EXECUTIVE: Dark sidebar left, gradient header */
+.t-executive{font-family:'Inter',sans-serif;}
+.t-executive .cv-layout{display:grid;grid-template-columns:210px 1fr;}
+.t-executive .cv-sidebar{background:#1e2d3d;padding:0;display:flex;flex-direction:column;}
+.t-executive .cv-sidebar-top{background:linear-gradient(180deg,#2563b0,#1e2d3d);padding:28px 18px 20px;}
+.t-executive .cv-sidebar-body{padding:20px 18px;flex:1;}
+.t-executive .cv-fullname{font-size:1.3rem;font-weight:700;color:white;line-height:1.2;margin-bottom:4px;}
+.t-executive .cv-jobtitle{font-size:0.72rem;color:#93c5fd;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;}
+.t-executive .cv-contacts{font-size:0.72rem;color:#94a3b8;display:flex;flex-direction:column;gap:5px;}
+.t-executive .cv-main{padding:24px 26px;}
+.t-executive .cv-sec-title{font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#2563b0;border-bottom:2px solid #2563b0;padding-bottom:4px;margin-bottom:10px;}
+.t-executive .cv-sec-title.side{color:#60a5fa;border-color:#60a5fa;}
+.t-executive .skill-fill{background:#60a5fa;}
+.t-executive .cv-entry-org{color:#60a5fa;}
+
+/* T2 — STRIPE: Full-width coloured top bar, clean single column */
+.t-stripe{font-family:'Source Sans 3',sans-serif;}
+.t-stripe .cv-topbar{height:8px;background:linear-gradient(90deg,#7c3aed,#2563b0,#059669);}
+.t-stripe .cv-head{padding:28px 40px 20px;border-bottom:1px solid #e5e7eb;}
+.t-stripe .cv-fullname{font-size:2.2rem;font-weight:300;color:#111827;letter-spacing:-0.02em;}
+.t-stripe .cv-jobtitle{font-size:0.95rem;color:#7c3aed;font-weight:600;margin:4px 0 12px;}
+.t-stripe .cv-contacts{display:flex;gap:20px;font-size:0.78rem;color:#6b7280;flex-wrap:wrap;}
+.t-stripe .cv-body{display:grid;grid-template-columns:1fr 240px;gap:0;}
+.t-stripe .cv-main{padding:22px 40px;}
+.t-stripe .cv-right-col{padding:22px 24px;background:#faf5ff;border-left:1px solid #e5e7eb;}
+.t-stripe .cv-sec-title{font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid #7c3aed;}
+.t-stripe .cv-sec-title.main{color:#111827;border-color:#e5e7eb;}
+.t-stripe .skill-fill{background:#7c3aed;}
+.t-stripe .cv-entry-org{color:#7c3aed;}
+
+/* T3 — EDITORIAL: Magazine-style, large serif name, left border accents */
+.t-editorial{font-family:'Lora',serif;}
+.t-editorial .cv-head{padding:32px 36px 20px;border-bottom:4px solid #111827;}
+.t-editorial .cv-name-row{display:flex;align-items:baseline;gap:16px;margin-bottom:6px;}
+.t-editorial .cv-fullname{font-size:2.4rem;font-weight:600;color:#111827;font-style:italic;}
+.t-editorial .cv-jobtitle{font-size:0.8rem;font-family:'Inter',sans-serif;color:#6b7280;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;border-left:3px solid #d97706;padding-left:10px;margin:8px 0 12px;}
+.t-editorial .cv-contacts{display:flex;gap:16px;font-size:0.76rem;color:#6b7280;font-family:'Inter',sans-serif;flex-wrap:wrap;}
+.t-editorial .cv-body{display:grid;grid-template-columns:1fr 200px;}
+.t-editorial .cv-main{padding:22px 36px;}
+.t-editorial .cv-aside{padding:22px 18px;border-left:1px solid #e5e7eb;}
+.t-editorial .cv-sec-title{font-size:1rem;font-weight:600;font-style:italic;color:#111827;border-left:4px solid #d97706;padding-left:10px;margin-bottom:12px;}
+.t-editorial .cv-sec-title.side{font-size:0.65rem;font-style:normal;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d97706;border:none;padding:0;border-bottom:2px solid #d97706;padding-bottom:4px;}
+.t-editorial .skill-fill{background:#d97706;}
+.t-editorial .cv-entry-org{color:#d97706;}
+.t-editorial .cv-entry-role{font-family:'Lora',serif;font-style:italic;}
+
+/* T4 — MINIMAL: Pure white, no colour, typography-only hierarchy */
+.t-minimal{font-family:'Inter',sans-serif;}
+.t-minimal .cv-head{padding:36px 40px 20px;text-align:center;border-bottom:1px solid #111827;}
+.t-minimal .cv-fullname{font-size:2rem;font-weight:300;color:#111827;letter-spacing:0.05em;text-transform:uppercase;}
+.t-minimal .cv-jobtitle{font-size:0.78rem;color:#6b7280;margin:6px 0 14px;letter-spacing:0.08em;}
+.t-minimal .cv-contacts{display:flex;justify-content:center;gap:16px;font-size:0.75rem;color:#6b7280;flex-wrap:wrap;}
+.t-minimal .cv-body{padding:24px 40px;}
+.t-minimal .cv-sec-title{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.16em;color:#111827;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #111827;}
+.t-minimal .skill-fill{background:#111827;}
+.t-minimal .cv-entry-org{color:#6b7280;}
+.t-minimal .skill-track{background:#e5e7eb;}
+
+/* T5 — BOLD: Huge coloured header with name, single column body */
+.t-bold{font-family:'Montserrat',sans-serif;}
+.t-bold .cv-head{background:#dc2626;padding:36px 36px 28px;}
+.t-bold .cv-fullname{font-size:2.2rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;}
+.t-bold .cv-jobtitle{font-size:0.8rem;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;}
+.t-bold .cv-contacts{display:flex;gap:16px;font-size:0.75rem;color:rgba(255,255,255,0.85);flex-wrap:wrap;}
+.t-bold .cv-body{display:grid;grid-template-columns:1fr 220px;}
+.t-bold .cv-main{padding:22px 28px;}
+.t-bold .cv-side{padding:22px 18px;background:#fff5f5;border-left:3px solid #dc2626;}
+.t-bold .cv-sec-title{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#dc2626;border-bottom:2px solid #dc2626;padding-bottom:4px;margin-bottom:10px;}
+.t-bold .skill-fill{background:#dc2626;}
+.t-bold .cv-entry-org{color:#dc2626;}
+
+/* T6 — TIMELINE: Left line timeline for experience */
+.t-timeline{font-family:'Inter',sans-serif;}
+.t-timeline .cv-head{background:linear-gradient(135deg,#0f172a,#1e40af);padding:30px 36px 24px;color:white;}
+.t-timeline .cv-fullname{font-size:1.8rem;font-weight:600;margin-bottom:4px;}
+.t-timeline .cv-jobtitle{font-size:0.8rem;color:#93c5fd;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+.t-timeline .cv-contacts{display:flex;gap:18px;font-size:0.74rem;color:rgba(255,255,255,0.75);flex-wrap:wrap;}
+.t-timeline .cv-body{display:grid;grid-template-columns:200px 1fr;}
+.t-timeline .cv-side{padding:20px 16px;background:#f8fafc;border-right:1px solid #e2e8f0;}
+.t-timeline .cv-main{padding:20px 24px;}
+.t-timeline .cv-sec-title{font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1e40af;border-bottom:2px solid #1e40af;padding-bottom:4px;margin-bottom:12px;}
+.t-timeline .cv-sec-title.side{color:#334155;border-color:#334155;}
+.t-timeline .cv-entry{position:relative;padding-left:18px;margin-bottom:14px;}
+.t-timeline .cv-entry::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:#1e40af;flex-shrink:0;}
+.t-timeline .cv-entry::after{content:'';position:absolute;left:3px;top:14px;width:1px;bottom:-8px;background:#dbeafe;}
+.t-timeline .cv-entry:last-child::after{display:none;}
+.t-timeline .skill-fill{background:#1e40af;}
+.t-timeline .cv-entry-org{color:#1e40af;}
+
+/* T7 — INFOGRAPHIC: Tags for skills, coloured right column */
+.t-infographic{font-family:'Inter',sans-serif;}
+.t-infographic .cv-head{background:#134e4a;padding:28px 32px 22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;}
+.t-infographic .cv-fullname{font-size:1.7rem;font-weight:700;color:white;}
+.t-infographic .cv-jobtitle{font-size:0.78rem;color:#5eead4;text-transform:uppercase;letter-spacing:0.08em;margin:4px 0 12px;}
+.t-infographic .cv-contacts{font-size:0.72rem;color:rgba(255,255,255,0.75);display:flex;flex-direction:column;gap:4px;}
+.t-infographic .cv-initials{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:white;flex-shrink:0;}
+.t-infographic .cv-body{display:grid;grid-template-columns:1fr 210px;}
+.t-infographic .cv-main{padding:20px 24px;}
+.t-infographic .cv-side{padding:20px 16px;background:#f0fdfa;border-left:3px solid #0d9488;}
+.t-infographic .cv-sec-title{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#0d9488;border-bottom:2px solid #0d9488;padding-bottom:4px;margin-bottom:10px;}
+.t-infographic .skill-tag{display:inline-block;background:#ccfbf1;color:#0f766e;border-radius:20px;padding:2px 10px;font-size:0.7rem;font-weight:600;margin:2px;}
+.t-infographic .skill-fill{background:#0d9488;}
+.t-infographic .cv-entry-org{color:#0d9488;}
+
+/* T8 — CLASSIC: Traditional serif, conservative layout */
+.t-classic{font-family:'Lora',serif;}
+.t-classic .cv-head{padding:28px 36px 18px;text-align:center;border-bottom:2px solid #374151;}
+.t-classic .cv-fullname{font-size:1.8rem;font-weight:600;color:#111827;text-transform:uppercase;letter-spacing:0.06em;}
+.t-classic .cv-jobtitle{font-size:0.82rem;font-family:'Inter',sans-serif;color:#6b7280;margin:6px 0 12px;}
+.t-classic .cv-contacts{display:flex;justify-content:center;gap:14px;font-size:0.74rem;color:#6b7280;font-family:'Inter',sans-serif;flex-wrap:wrap;}
+.t-classic .cv-body{padding:20px 36px;}
+.t-classic .cv-sec-title{font-size:0.88rem;font-weight:600;color:#111827;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1.5px solid #374151;padding-bottom:4px;margin-bottom:10px;}
+.t-classic .cv-2col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.t-classic .skill-fill{background:#374151;}
+.t-classic .cv-entry-org{color:#374151;font-style:italic;}
+.t-classic .cv-entry-role{font-family:'Lora',serif;}
+
+/* T9 — GRADIENT SIDE: Right-side dark gradient column */
+.t-gradside{font-family:'Inter',sans-serif;}
+.t-gradside .cv-layout{display:grid;grid-template-columns:1fr 220px;}
+.t-gradside .cv-main-col{display:flex;flex-direction:column;}
+.t-gradside .cv-head{padding:28px 30px 20px;border-bottom:3px solid #7c3aed;}
+.t-gradside .cv-fullname{font-size:1.9rem;font-weight:700;color:#111827;}
+.t-gradside .cv-jobtitle{font-size:0.78rem;color:#7c3aed;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin:4px 0 12px;}
+.t-gradside .cv-contacts{display:flex;gap:14px;font-size:0.74rem;color:#6b7280;flex-wrap:wrap;}
+.t-gradside .cv-main{padding:20px 30px;flex:1;}
+.t-gradside .cv-side{background:linear-gradient(180deg,#4c1d95,#7c3aed);padding:28px 18px;color:white;}
+.t-gradside .cv-sec-title{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#7c3aed;border-bottom:2px solid #7c3aed;padding-bottom:4px;margin-bottom:10px;}
+.t-gradside .cv-sec-title.side{color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.3);}
+.t-gradside .skill-fill{background:#7c3aed;}
+.t-gradside .cv-entry-org{color:#7c3aed;}
+.t-gradside .side-skill-name{font-size:0.74rem;color:rgba(255,255,255,0.9);margin-bottom:3px;}
+.t-gradside .side-skill-track{height:3px;background:rgba(255,255,255,0.2);border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.t-gradside .side-skill-fill{height:100%;background:white;border-radius:3px;}
+.t-gradside .side-lang{font-size:0.74rem;color:rgba(255,255,255,0.8);margin-bottom:6px;}
+.t-gradside .side-contact{font-size:0.72rem;color:rgba(255,255,255,0.7);margin-bottom:5px;}
+
+/* T10 — ACCENT LINE: Left coloured accent bar, clean single col */
+.t-accentline{font-family:'Source Sans 3',sans-serif;}
+.t-accentline .cv-layout{display:grid;grid-template-columns:6px 1fr;}
+.t-accentline .cv-accent-bar{background:linear-gradient(180deg,#059669,#34d399);}
+.t-accentline .cv-content{display:flex;flex-direction:column;}
+.t-accentline .cv-head{padding:28px 32px 18px;background:#f0fdf4;border-bottom:1px solid #d1fae5;}
+.t-accentline .cv-fullname{font-size:2rem;font-weight:600;color:#111827;}
+.t-accentline .cv-jobtitle{font-size:0.82rem;color:#059669;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin:4px 0 12px;}
+.t-accentline .cv-contacts{display:flex;gap:16px;font-size:0.76rem;color:#6b7280;flex-wrap:wrap;}
+.t-accentline .cv-body{display:grid;grid-template-columns:1fr 200px;padding:0;}
+.t-accentline .cv-main{padding:20px 32px;}
+.t-accentline .cv-side{padding:20px 20px;background:#f0fdf4;border-left:1px solid #d1fae5;}
+.t-accentline .cv-sec-title{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#059669;border-bottom:2px solid #059669;padding-bottom:4px;margin-bottom:10px;}
+.t-accentline .skill-fill{background:#059669;}
+.t-accentline .cv-entry-org{color:#059669;}
+
+/* T11 — CORPORATE: Two-tone header, formal structure */
+.t-corporate{font-family:'Inter',sans-serif;}
+.t-corporate .cv-head-top{background:#1e293b;padding:20px 36px;}
+.t-corporate .cv-head-bot{background:#f1f5f9;padding:14px 36px;border-bottom:1px solid #e2e8f0;}
+.t-corporate .cv-fullname{font-size:1.7rem;font-weight:700;color:white;letter-spacing:0.01em;}
+.t-corporate .cv-jobtitle{font-size:0.74rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;}
+.t-corporate .cv-contacts{display:flex;gap:20px;font-size:0.76rem;color:#64748b;flex-wrap:wrap;}
+.t-corporate .cv-body{display:grid;grid-template-columns:1fr 200px;}
+.t-corporate .cv-main{padding:20px 36px;}
+.t-corporate .cv-side{padding:20px 20px;background:#f8fafc;border-left:3px solid #1e293b;}
+.t-corporate .cv-sec-title{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#1e293b;background:#f1f5f9;padding:4px 8px;margin-bottom:10px;}
+.t-corporate .skill-fill{background:#1e293b;}
+.t-corporate .cv-entry-org{color:#475569;}
+
+/* T12 — CREATIVE: Diagonal header split */
+.t-creative{font-family:'Montserrat',sans-serif;}
+.t-creative .cv-head{position:relative;background:#111827;padding:28px 36px 36px;overflow:hidden;}
+.t-creative .cv-head::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:24px;background:white;clip-path:polygon(0 100%,100% 0,100% 100%);}
+.t-creative .cv-fullname{font-size:1.9rem;font-weight:700;color:white;letter-spacing:0.02em;}
+.t-creative .cv-jobtitle{font-size:0.74rem;color:#f59e0b;text-transform:uppercase;letter-spacing:0.1em;margin:4px 0 12px;}
+.t-creative .cv-contacts{display:flex;gap:16px;font-size:0.73rem;color:rgba(255,255,255,0.7);flex-wrap:wrap;}
+.t-creative .cv-body{display:grid;grid-template-columns:1fr 210px;}
+.t-creative .cv-main{padding:20px 28px;}
+.t-creative .cv-side{padding:20px 18px;background:#fffbeb;border-left:3px solid #f59e0b;}
+.t-creative .cv-sec-title{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#111827;border-left:3px solid #f59e0b;padding-left:8px;margin-bottom:10px;}
+.t-creative .cv-sec-title.side{border:none;padding:0;border-bottom:2px solid #f59e0b;padding-bottom:4px;color:#92400e;}
+.t-creative .skill-fill{background:#f59e0b;}
+.t-creative .cv-entry-org{color:#d97706;}
+
+/* T13 — MONO: Monospace feel, developer style */
+.t-mono{font-family:'Inter',sans-serif;}
+.t-mono .cv-head{background:#0f172a;padding:28px 32px 22px;border-bottom:1px solid #1e3a8a;}
+.t-mono .cv-fullname{font-family:monospace;font-size:1.6rem;font-weight:700;color:#38bdf8;letter-spacing:0.02em;}
+.t-mono .cv-jobtitle{font-family:monospace;font-size:0.8rem;color:#64748b;margin:4px 0 12px;}
+.t-mono .cv-jobtitle::before{content:'// ';}
+.t-mono .cv-contacts{display:flex;gap:14px;font-size:0.74rem;color:#475569;font-family:monospace;flex-wrap:wrap;}
+.t-mono .cv-body{display:grid;grid-template-columns:220px 1fr;}
+.t-mono .cv-side{background:#0f172a;padding:20px 16px;}
+.t-mono .cv-main{background:#ffffff;padding:20px 24px;}
+.t-mono .cv-sec-title{font-family:monospace;font-size:0.65rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:1px solid #1e3a8a;padding-bottom:4px;margin-bottom:10px;}
+.t-mono .cv-sec-title.main{color:#1e293b;border-color:#e2e8f0;}
+.t-mono .skill-name-text{font-family:monospace;font-size:0.74rem;color:#94a3b8;margin-bottom:3px;}
+.t-mono .skill-fill{background:#38bdf8;}
+.t-mono .cv-entry-org{color:#38bdf8;}
+.t-mono .cv-lang-txt{font-family:monospace;font-size:0.72rem;color:#94a3b8;margin-bottom:5px;}
+.t-mono .cv-contact-txt{font-family:monospace;font-size:0.7rem;color:#64748b;margin-bottom:4px;}
+
+/* T14 — ELEGANT: Cormorant serif, gold accents, centred header */
+.t-elegant{font-family:'Cormorant Garamond',serif;}
+.t-elegant .cv-head{padding:32px 36px 22px;text-align:center;background:white;border-bottom:1px solid #d4a843;}
+.t-elegant .cv-fullname{font-size:2.4rem;font-weight:700;color:#1c1410;letter-spacing:0.02em;}
+.t-elegant .cv-jobtitle{font-size:0.8rem;color:#92400e;font-family:'Inter',sans-serif;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin:6px 0 14px;}
+.t-elegant .cv-divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,#d4a843,transparent);margin:0 auto 12px;}
+.t-elegant .cv-contacts{display:flex;justify-content:center;gap:18px;font-size:0.76rem;color:#78716c;font-family:'Inter',sans-serif;flex-wrap:wrap;}
+.t-elegant .cv-body{display:grid;grid-template-columns:1fr 200px;}
+.t-elegant .cv-main{padding:22px 36px;}
+.t-elegant .cv-side{padding:22px 18px;background:#fefce8;border-left:2px solid #d4a843;}
+.t-elegant .cv-sec-title{font-size:1.1rem;font-weight:600;font-style:italic;color:#1c1410;border-bottom:1px solid #d4a843;padding-bottom:6px;margin-bottom:12px;}
+.t-elegant .cv-sec-title.side{font-size:0.65rem;font-style:normal;font-family:'Inter',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#92400e;border-color:#d4a843;}
+.t-elegant .skill-fill{background:#d4a843;}
+.t-elegant .cv-entry-org{color:#92400e;}
+.t-elegant .cv-entry-role{font-style:italic;}
+
+/* T15 — COMPACT: Dense, no wasted space, max info */
+.t-compact{font-family:'Inter',sans-serif;font-size:0.82rem;}
+.t-compact .cv-head{background:#1e3a8a;color:white;padding:18px 28px;}
+.t-compact .cv-head-row{display:flex;justify-content:space-between;align-items:center;}
+.t-compact .cv-fullname{font-size:1.5rem;font-weight:700;}
+.t-compact .cv-jobtitle{font-size:0.72rem;color:#bfdbfe;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
+.t-compact .cv-contacts{font-size:0.7rem;color:#bfdbfe;display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.t-compact .cv-body{display:grid;grid-template-columns:160px 1fr;}
+.t-compact .cv-side{background:#eff6ff;border-right:2px solid #1e3a8a;padding:14px 12px;}
+.t-compact .cv-main{padding:14px 20px;}
+.t-compact .cv-sec-title{font-size:0.58rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#1e3a8a;border-bottom:1.5px solid #1e3a8a;padding-bottom:3px;margin-bottom:8px;}
+.t-compact .skill-fill{background:#1e3a8a;}
+.t-compact .cv-entry-org{color:#1e3a8a;}
+
+/* T16 — PASTEL: Soft pink/peach tones, rounded accents */
+.t-pastel{font-family:'Inter',sans-serif;}
+.t-pastel .cv-head{background:linear-gradient(135deg,#fdf2f8,#fce7f3);padding:28px 36px 22px;border-bottom:2px solid #f9a8d4;}
+.t-pastel .cv-fullname{font-size:1.9rem;font-weight:600;color:#831843;}
+.t-pastel .cv-jobtitle{font-size:0.78rem;color:#be185d;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin:4px 0 12px;}
+.t-pastel .cv-contacts{display:flex;gap:14px;font-size:0.74rem;color:#9d174d;flex-wrap:wrap;}
+.t-pastel .cv-body{display:grid;grid-template-columns:1fr 200px;}
+.t-pastel .cv-main{padding:20px 36px;}
+.t-pastel .cv-side{padding:20px 18px;background:#fdf2f8;border-left:2px solid #f9a8d4;}
+.t-pastel .cv-sec-title{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#be185d;border-bottom:2px solid #f9a8d4;padding-bottom:4px;margin-bottom:10px;}
+.t-pastel .skill-fill{background:#db2777;}
+.t-pastel .cv-entry-org{color:#be185d;}
+
+/* T17 — HORIZON: Full-bleed photo-ready header with bottom info strip */
+.t-horizon{font-family:'Inter',sans-serif;}
+.t-horizon .cv-head{background:linear-gradient(135deg,#0c4a6e,#0369a1,#0ea5e9);padding:36px 36px 20px;text-align:center;}
+.t-horizon .cv-fullname{font-size:2.1rem;font-weight:700;color:white;letter-spacing:0.02em;}
+.t-horizon .cv-jobtitle{font-size:0.8rem;color:#bae6fd;text-transform:uppercase;letter-spacing:0.1em;margin:6px 0;}
+.t-horizon .cv-strip{background:rgba(0,0,0,0.2);padding:10px 36px;display:flex;justify-content:center;gap:22px;}
+.t-horizon .cv-strip span{font-size:0.72rem;color:rgba(255,255,255,0.85);}
+.t-horizon .cv-body{display:grid;grid-template-columns:200px 1fr;}
+.t-horizon .cv-side{padding:20px 16px;background:#f0f9ff;border-right:1px solid #bae6fd;}
+.t-horizon .cv-main{padding:20px 28px;}
+.t-horizon .cv-sec-title{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#0369a1;border-bottom:2px solid #0369a1;padding-bottom:4px;margin-bottom:10px;}
+.t-horizon .skill-fill{background:#0369a1;}
+.t-horizon .cv-entry-org{color:#0369a1;}
+
+/* T18 — BOXED: Section cards with box backgrounds */
+.t-boxed{font-family:'Inter',sans-serif;}
+.t-boxed .cv-head{padding:28px 32px;background:#f8fafc;border-bottom:4px solid #0f172a;}
+.t-boxed .cv-head-row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;}
+.t-boxed .cv-fullname{font-size:1.9rem;font-weight:700;color:#0f172a;}
+.t-boxed .cv-jobtitle{font-size:0.78rem;color:#475569;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;}
+.t-boxed .cv-contacts-box{background:#0f172a;padding:12px 16px;border-radius:8px;font-size:0.71rem;color:#94a3b8;display:flex;flex-direction:column;gap:4px;}
+.t-boxed .cv-body{padding:20px 32px;display:grid;grid-template-columns:1fr 200px;gap:16px;}
+.t-boxed .cv-main{}
+.t-boxed .cv-side{}
+.t-boxed .cv-sec-box{background:#f1f5f9;border-radius:8px;padding:14px;margin-bottom:12px;}
+.t-boxed .cv-sec-title{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#0f172a;border-bottom:2px solid #0f172a;padding-bottom:4px;margin-bottom:10px;}
+.t-boxed .skill-fill{background:#0f172a;}
+.t-boxed .cv-entry-org{color:#475569;}
+
+/* T19 — NATURE: Sage green, organic feel */
+.t-nature{font-family:'Lora',serif;}
+.t-nature .cv-head{background:linear-gradient(135deg,#1a2e05,#365314);padding:30px 36px 22px;}
+.t-nature .cv-fullname{font-size:2rem;font-weight:600;color:white;}
+.t-nature .cv-jobtitle{font-size:0.78rem;color:#86efac;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin:4px 0 12px;}
+.t-nature .cv-contacts{display:flex;gap:14px;font-size:0.73rem;color:rgba(255,255,255,0.75);font-family:'Inter',sans-serif;flex-wrap:wrap;}
+.t-nature .cv-body{display:grid;grid-template-columns:200px 1fr;}
+.t-nature .cv-side{background:#f0fdf4;border-right:3px solid #86efac;padding:20px 16px;}
+.t-nature .cv-main{padding:20px 28px;}
+.t-nature .cv-sec-title{font-size:0.65rem;font-weight:700;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#15803d;border-bottom:2px solid #86efac;padding-bottom:4px;margin-bottom:10px;}
+.t-nature .cv-entry-role{font-style:italic;}
+.t-nature .skill-fill{background:#16a34a;}
+.t-nature .cv-entry-org{color:#15803d;font-style:italic;}
+
+/* T20 — SPLIT BOLD: 50/50 split with bold left panel */
+.t-splitbold{font-family:'Montserrat',sans-serif;}
+.t-splitbold .cv-layout{display:grid;grid-template-columns:240px 1fr;min-height:600px;}
+.t-splitbold .cv-panel{background:linear-gradient(180deg,#312e81,#4338ca);padding:28px 20px;color:white;}
+.t-splitbold .cv-fullname{font-size:1.4rem;font-weight:700;color:white;line-height:1.2;margin-bottom:4px;}
+.t-splitbold .cv-jobtitle{font-size:0.66rem;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;}
+.t-splitbold .cv-initials-badge{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.15);border:3px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:white;margin:0 auto 20px;}
+.t-splitbold .cv-contacts-list{font-size:0.68rem;color:#c7d2fe;display:flex;flex-direction:column;gap:5px;}
+.t-splitbold .cv-panel .cv-sec-title{font-size:0.58rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#a5b4fc;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:4px;margin-bottom:8px;}
+.t-splitbold .cv-main{padding:24px 26px;background:white;}
+.t-splitbold .cv-sec-title.main{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#312e81;border-bottom:2px solid #4338ca;padding-bottom:4px;margin-bottom:10px;}
+.t-splitbold .skill-fill{background:#a5b4fc;}
+.t-splitbold .cv-entry-org{color:#4338ca;}
+
+/* ════ SHARED CV TEXT ELEMENTS ════ */
+.cv-entry{margin-bottom:13px;}
+.cv-entry-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px;}
+.cv-entry-role{font-size:0.83rem;font-weight:600;color:#1e293b;}
+.cv-entry-date{font-size:0.68rem;color:#6b7280;white-space:nowrap;flex-shrink:0;}
+.cv-entry-org{font-size:0.74rem;font-weight:500;margin-bottom:4px;}
+.cv-entry-desc{font-size:0.72rem;color:#555;line-height:1.65;}
+.cv-summary-text{font-size:0.76rem;color:#555;line-height:1.75;}
+.cv-sec{margin-bottom:18px;}
+.cv-skill-item{margin-bottom:8px;}
+.cv-skill-name{font-size:0.74rem;margin-bottom:3px;font-weight:500;}
+.skill-track{height:3px;background:#e0e3e8;border-radius:3px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:3px;}
+.cv-lang-item{font-size:0.74rem;margin-bottom:5px;display:flex;justify-content:space-between;}
+.cv-lang-level{color:#6b7280;font-size:0.68rem;}
+.cv-contact-item{font-size:0.73rem;color:#555;margin-bottom:5px;word-break:break-all;}
+
+/* FOOTER */
+footer{background:var(--slate);color:rgba(255,255,255,0.55);padding:26px 5%;text-align:center;font-size:0.8rem;}
+footer strong{color:white;font-family:'Cormorant Garamond',serif;}
+.footer-links{display:flex;justify-content:center;gap:22px;margin-top:10px;}
+footer a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:0.76rem;transition:color 0.2s;}
+footer a:hover{color:rgba(255,255,255,0.8);}
+
+@media(max-width:960px){.builder{grid-template-columns:1fr;}.form-panel{position:static;max-height:none;}.nav-right{display:none;}}
+@media print{nav,.trust-bar,.form-panel,.preview-bar,footer{display:none !important;}.builder{display:block;}.preview-panel{padding:0;background:white;}.cv-paper{box-shadow:none;max-width:100%;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#">
+    <div class="brand-mark">C</div>
+    <span class="brand-name">CV<em>Craft</em></span>
+  </a>
+  <div class="nav-right">
+    <a href="#" onclick="switchTab('design',document.getElementById('design-tab-btn'));return false;">Templates</a>
+    <span class="free-tag">100% FREE</span>
+  </div>
+</nav>
+
+<div class="trust-bar">
+  <div class="trust-item"><span>✓</span> Always free</div>
+  <div class="trust-item"><span>✓</span> No account needed</div>
+  <div class="trust-item"><span>✓</span> 20 Unique Templates</div>
+  <div class="trust-item"><span>✓</span> PDF &amp; Word Download</div>
+  <div class="trust-item"><span>✓</span> Real-time preview</div>
+</div>
+
+<section class="builder">
+
+  <!-- ── FORM PANEL ── -->
+  <div class="form-panel">
+    <div class="form-header">
+      <h3>Build Your CV</h3>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('personal',this)">Personal</button>
+        <button class="tab" onclick="switchTab('education',this)">Education</button>
+        <button class="tab" onclick="switchTab('experience',this)">Experience</button>
+        <button class="tab" onclick="switchTab('skills',this)">Skills</button>
+        <button id="design-tab-btn" class="tab" onclick="switchTab('design',this)">Design</button>
+      </div>
+    </div>
+
+    <div class="form-body">
+
+      <!-- PERSONAL -->
+      <div class="tab-content active" id="tab-personal">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="James" oninput="updatePreview()" value="James"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Carter" oninput="updatePreview()" value="Carter"></div>
+        </div>
+        <div class="form-group"><label>Job Title / Target Role</label><input type="text" id="jobtitle" placeholder="Senior Product Manager" oninput="updatePreview()" value="Senior Product Manager"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="james@email.com" oninput="updatePreview()" value="james.carter@email.com"></div>
+          <div class="form-group"><label>Phone</label><input type="text" id="phone" placeholder="+1 555-000-0000" oninput="updatePreview()" value="+1 (555) 234-5678"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>City / Location</label><input type="text" id="city" placeholder="New York, NY" oninput="updatePreview()" value="New York, NY"></div>
+          <div class="form-group"><label>LinkedIn</label><input type="text" id="linkedin" placeholder="linkedin.com/in/james" oninput="updatePreview()" value="linkedin.com/in/jamescarter"></div>
+        </div>
+        <div class="form-group"><label>Website / Portfolio</label><input type="text" id="website" placeholder="yoursite.com" oninput="updatePreview()" value="jamescarter.io"></div>
+        <hr class="section-divider">
+        <div class="form-group"><label>Professional Summary</label><textarea id="summary" oninput="updatePreview()">Results-driven Product Manager with 7+ years leading cross-functional teams to ship high-impact digital products. Proven track record of growing user engagement and delivering on time within budget.</textarea></div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="tab-content" id="tab-education">
+        <div id="edu-entries">
+          <div class="entry-card">
+            <button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+            <div class="form-group"><label>Institution</label><input type="text" class="edu-school" placeholder="University name" oninput="updatePreview()" value="University of Michigan"></div>
+            <div class="form-group"><label>Degree &amp; Field of Study</label><input type="text" class="edu-degree" placeholder="B.Sc. Computer Science" oninput="updatePreview()" value="B.Sc. Business Administration"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Start Year</label><input type="text" class="edu-start" placeholder="2014" oninput="updatePreview()" value="2014"></div>
+              <div class="form-group"><label>End Year</label><input type="text" class="edu-end" placeholder="2018" oninput="updatePreview()" value="2018"></div>
+            </div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addEduEntry()">+ Add Education</button>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="tab-content" id="tab-experience">
+        <div id="exp-entries">
+          <div class="entry-card">
+            <button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+            <div class="form-group"><label>Company</label><input type="text" class="exp-company" oninput="updatePreview()" value="Stripe"></div>
+            <div class="form-group"><label>Job Title</label><input type="text" class="exp-role" oninput="updatePreview()" value="Senior Product Manager"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Start</label><input type="text" class="exp-start" oninput="updatePreview()" value="Feb 2021"></div>
+              <div class="form-group"><label>End</label><input type="text" class="exp-end" oninput="updatePreview()" value="Present"></div>
+            </div>
+            <div class="form-group"><label>Description</label><textarea class="exp-desc" oninput="updatePreview()">Led a team of 12 engineers to launch a payments API serving 3M+ merchants. Grew product adoption 42% YoY and reduced time-to-market by 30%.</textarea></div>
+          </div>
+          <div class="entry-card">
+            <button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+            <div class="form-group"><label>Company</label><input type="text" class="exp-company" oninput="updatePreview()" value="HubSpot"></div>
+            <div class="form-group"><label>Job Title</label><input type="text" class="exp-role" oninput="updatePreview()" value="Product Manager"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Start</label><input type="text" class="exp-start" oninput="updatePreview()" value="Jan 2018"></div>
+              <div class="form-group"><label>End</label><input type="text" class="exp-end" oninput="updatePreview()" value="Jan 2021"></div>
+            </div>
+            <div class="form-group"><label>Description</label><textarea class="exp-desc" oninput="updatePreview()">Owned the CRM dashboard from ideation to launch, serving 500K+ businesses globally.</textarea></div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addExpEntry()">+ Add Experience</button>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="tab-content" id="tab-skills">
+        <div id="skill-entries">
+          <div class="entry-card"><button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button><div class="form-row"><div class="form-group"><label>Skill</label><input type="text" class="skill-name" oninput="updatePreview()" value="Product Strategy"></div><div class="form-group"><label>Level (0–100)</label><input type="number" class="skill-level" min="10" max="100" oninput="updatePreview()" value="90"></div></div></div>
+          <div class="entry-card"><button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button><div class="form-row"><div class="form-group"><label>Skill</label><input type="text" class="skill-name" oninput="updatePreview()" value="Data Analysis"></div><div class="form-group"><label>Level (0–100)</label><input type="number" class="skill-level" min="10" max="100" oninput="updatePreview()" value="80"></div></div></div>
+          <div class="entry-card"><button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button><div class="form-row"><div class="form-group"><label>Skill</label><input type="text" class="skill-name" oninput="updatePreview()" value="Agile / Scrum"></div><div class="form-group"><label>Level (0–100)</label><input type="number" class="skill-level" min="10" max="100" oninput="updatePreview()" value="85"></div></div></div>
+        </div>
+        <button class="add-btn" onclick="addSkillEntry()">+ Add Skill</button>
+        <hr class="section-divider">
+        <div class="form-group"><label>Languages</label><input type="text" id="languages" placeholder="English (Native), Spanish (Conversational)" oninput="updatePreview()" value="English (Native), Spanish (Conversational)"></div>
+      </div>
+
+      <!-- DESIGN — 20 TEMPLATES -->
+      <div class="tab-content" id="tab-design">
+        <label style="margin-bottom:10px;display:block;">Select Template — 20 Unique Designs</label>
+        <div class="tpl-grid">
+
+          <!-- Row 1 -->
+          <div class="tpl-opt selected" onclick="setTemplate('t-executive',this)">
+            <div class="tpl-thumb" style="background:#1e2d3d;display:flex;">
+              <div style="width:38%;background:#2563b0;"></div>
+              <div style="flex:1;padding:4px;display:flex;flex-direction:column;gap:2px;">
+                <div style="height:6px;background:#fff;border-radius:2px;width:80%;"></div>
+                <div style="height:3px;background:#93c5fd;border-radius:2px;width:55%;"></div>
+              </div>
+            </div>
+            <span>Executive</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-stripe',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="height:4px;background:linear-gradient(90deg,#7c3aed,#2563b0,#059669);"></div>
+              <div style="padding:4px 5px;flex:1;display:flex;gap:4px;">
+                <div style="flex:1;"><div style="height:5px;background:#111827;border-radius:1px;width:70%;margin-bottom:2px;"></div><div style="height:3px;background:#7c3aed;border-radius:1px;width:50%;"></div></div>
+                <div style="width:35%;background:#faf5ff;border-left:1px solid #e5e7eb;"></div>
+              </div>
+            </div>
+            <span>Stripe</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-editorial',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="padding:5px 5px 3px;border-bottom:2px solid #111827;">
+                <div style="height:8px;background:#111827;border-radius:1px;width:80%;font-style:italic;"></div>
+                <div style="height:3px;background:#d97706;border-radius:1px;width:40%;margin-top:3px;"></div>
+              </div>
+              <div style="flex:1;display:flex;gap:3px;padding:3px;">
+                <div style="flex:1;"></div><div style="width:32%;border-left:1px solid #e5e7eb;"></div>
+              </div>
+            </div>
+            <span>Editorial</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-minimal',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="text-align:center;padding:6px 4px;border-bottom:1px solid #111827;">
+                <div style="height:5px;background:#111827;border-radius:1px;width:65%;margin:0 auto 2px;"></div>
+                <div style="height:2px;background:#9ca3af;border-radius:1px;width:40%;margin:0 auto;"></div>
+              </div>
+              <div style="flex:1;padding:4px;"><div style="height:2px;background:#111827;width:100%;margin-bottom:4px;"></div></div>
+            </div>
+            <span>Minimal</span>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="tpl-opt" onclick="setTemplate('t-bold',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:#dc2626;padding:5px;flex-shrink:0;">
+                <div style="height:6px;background:white;border-radius:1px;width:70%;margin-bottom:2px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.5);border-radius:1px;width:45%;"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="flex:1;background:white;"></div><div style="width:38%;background:#fff5f5;border-left:3px solid #dc2626;"></div></div>
+            </div>
+            <span>Bold</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-timeline',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:linear-gradient(135deg,#0f172a,#1e40af);padding:5px;">
+                <div style="height:6px;background:white;border-radius:1px;width:65%;margin-bottom:2px;"></div>
+              </div>
+              <div style="flex:1;display:flex;">
+                <div style="width:35%;background:#f8fafc;border-right:1px solid #e2e8f0;padding:3px;"><div style="height:2px;background:#1e40af;width:80%;margin-bottom:2px;border-radius:1px;"></div></div>
+                <div style="flex:1;padding:3px;position:relative;">
+                  <div style="position:absolute;left:6px;top:2px;bottom:2px;width:1px;background:#dbeafe;"></div>
+                  <div style="height:3px;background:#e5e7eb;width:80%;margin-left:12px;margin-bottom:3px;border-radius:1px;"></div>
+                  <div style="height:3px;background:#e5e7eb;width:70%;margin-left:12px;border-radius:1px;"></div>
+                </div>
+              </div>
+            </div>
+            <span>Timeline</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-infographic',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:#134e4a;padding:5px;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="height:6px;background:white;border-radius:1px;width:70px;margin-bottom:2px;"></div><div style="height:3px;background:#5eead4;border-radius:1px;width:45px;"></div></div>
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="flex:1;background:white;"></div><div style="width:37%;background:#f0fdfa;border-left:3px solid #0d9488;"></div></div>
+            </div>
+            <span>Infographic</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-classic',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="text-align:center;padding:5px;border-bottom:2px solid #374151;">
+                <div style="height:5px;background:#111827;width:60%;margin:0 auto 2px;border-radius:1px;"></div>
+                <div style="height:2px;background:#9ca3af;width:35%;margin:0 auto;border-radius:1px;"></div>
+              </div>
+              <div style="padding:4px;flex:1;"><div style="height:2px;background:#374151;margin-bottom:4px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;"><div style="height:8px;background:#f3f4f6;border-radius:2px;"></div><div style="height:8px;background:#f3f4f6;border-radius:2px;"></div></div></div>
+            </div>
+            <span>Classic</span>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="tpl-opt" onclick="setTemplate('t-gradside',this)">
+            <div class="tpl-thumb" style="display:flex;">
+              <div style="flex:1;display:flex;flex-direction:column;">
+                <div style="padding:5px;border-bottom:3px solid #7c3aed;"><div style="height:6px;background:#111827;border-radius:1px;width:70%;margin-bottom:2px;"></div><div style="height:3px;background:#7c3aed;border-radius:1px;width:45%;"></div></div>
+                <div style="flex:1;padding:3px;"></div>
+              </div>
+              <div style="width:36%;background:linear-gradient(180deg,#4c1d95,#7c3aed);"></div>
+            </div>
+            <span>Grad Side</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-accentline',this)">
+            <div class="tpl-thumb" style="display:flex;">
+              <div style="width:5px;background:linear-gradient(180deg,#059669,#34d399);flex-shrink:0;"></div>
+              <div style="flex:1;display:flex;flex-direction:column;">
+                <div style="background:#f0fdf4;padding:5px;border-bottom:1px solid #d1fae5;"><div style="height:6px;background:#111827;border-radius:1px;width:70%;margin-bottom:2px;"></div><div style="height:3px;background:#059669;border-radius:1px;width:45%;"></div></div>
+                <div style="flex:1;display:flex;"><div style="flex:1;"></div><div style="width:35%;background:#f0fdf4;border-left:1px solid #d1fae5;"></div></div>
+              </div>
+            </div>
+            <span>Accent Line</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-corporate',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:#1e293b;padding:5px;"><div style="height:6px;background:white;border-radius:1px;width:65%;margin-bottom:2px;"></div><div style="height:2px;background:#94a3b8;width:45%;border-radius:1px;"></div></div>
+              <div style="background:#f1f5f9;padding:3px;border-bottom:1px solid #e2e8f0;"><div style="height:2px;background:#64748b;width:80%;border-radius:1px;"></div></div>
+              <div style="flex:1;display:flex;"><div style="flex:1;"></div><div style="width:35%;border-left:3px solid #1e293b;background:#f8fafc;"></div></div>
+            </div>
+            <span>Corporate</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-creative',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;overflow:hidden;">
+              <div style="background:#111827;padding:5px 5px 10px;position:relative;">
+                <div style="height:6px;background:white;border-radius:1px;width:70%;margin-bottom:2px;"></div>
+                <div style="height:3px;background:#f59e0b;border-radius:1px;width:45%;"></div>
+                <div style="position:absolute;bottom:-1px;left:0;right:0;height:8px;background:white;clip-path:polygon(0 100%,100% 0,100% 100%);"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="flex:1;padding:2px;"></div><div style="width:37%;background:#fffbeb;border-left:3px solid #f59e0b;"></div></div>
+            </div>
+            <span>Creative</span>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="tpl-opt" onclick="setTemplate('t-mono',this)">
+            <div class="tpl-thumb" style="display:flex;">
+              <div style="width:38%;background:#0f172a;padding:4px;"><div style="height:4px;background:#38bdf8;border-radius:1px;width:80%;margin-bottom:2px;font-family:monospace;"></div><div style="height:2px;background:#475569;border-radius:1px;width:60%;"></div></div>
+              <div style="flex:1;padding:4px;background:white;"><div style="height:3px;background:#e2e8f0;width:90%;border-radius:1px;margin-bottom:2px;"></div><div style="height:3px;background:#e2e8f0;width:75%;border-radius:1px;"></div></div>
+            </div>
+            <span>Dev / Mono</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-elegant',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="text-align:center;padding:5px;border-bottom:1px solid #d4a843;">
+                <div style="height:7px;background:#1c1410;width:65%;margin:0 auto 2px;border-radius:1px;"></div>
+                <div style="height:2px;background:#d4a843;width:30%;margin:0 auto 2px;border-radius:2px;"></div>
+                <div style="height:2px;background:#78716c;width:45%;margin:0 auto;border-radius:1px;"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="flex:1;padding:3px;"></div><div style="width:35%;background:#fefce8;border-left:2px solid #d4a843;"></div></div>
+            </div>
+            <span>Elegant</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-compact',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:#1e3a8a;padding:4px;display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="height:5px;background:white;border-radius:1px;width:55px;margin-bottom:2px;"></div><div style="height:2px;background:#bfdbfe;border-radius:1px;width:38px;"></div></div>
+                <div style="text-align:right;"><div style="height:2px;background:#bfdbfe;border-radius:1px;width:35px;margin-bottom:2px;"></div><div style="height:2px;background:#bfdbfe;border-radius:1px;width:28px;"></div></div>
+              </div>
+              <div style="flex:1;display:flex;">
+                <div style="width:30%;background:#eff6ff;border-right:2px solid #1e3a8a;padding:2px;"><div style="height:2px;background:#1e3a8a;width:80%;border-radius:1px;"></div></div>
+                <div style="flex:1;padding:2px;"><div style="height:2px;background:#e5e7eb;width:90%;border-radius:1px;margin-bottom:2px;"></div><div style="height:2px;background:#e5e7eb;width:75%;border-radius:1px;"></div></div>
+              </div>
+            </div>
+            <span>Compact</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-pastel',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);padding:5px;border-bottom:2px solid #f9a8d4;">
+                <div style="height:6px;background:#831843;border-radius:1px;width:70%;margin-bottom:2px;"></div>
+                <div style="height:3px;background:#be185d;border-radius:1px;width:45%;"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="flex:1;"></div><div style="width:36%;background:#fdf2f8;border-left:2px solid #f9a8d4;"></div></div>
+            </div>
+            <span>Pastel</span>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="tpl-opt" onclick="setTemplate('t-horizon',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:linear-gradient(135deg,#0c4a6e,#0ea5e9);padding:5px;text-align:center;">
+                <div style="height:6px;background:white;border-radius:1px;width:65%;margin:0 auto 2px;"></div>
+                <div style="height:2px;background:#bae6fd;border-radius:1px;width:40%;margin:0 auto;"></div>
+              </div>
+              <div style="background:rgba(14,165,233,0.3);padding:2px 4px;display:flex;justify-content:center;gap:4px;">
+                <div style="height:2px;background:rgba(255,255,255,0.6);width:20%;border-radius:1px;"></div>
+                <div style="height:2px;background:rgba(255,255,255,0.6);width:20%;border-radius:1px;"></div>
+              </div>
+              <div style="flex:1;display:flex;"><div style="width:34%;background:#f0f9ff;border-right:1px solid #bae6fd;"></div><div style="flex:1;"></div></div>
+            </div>
+            <span>Horizon</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-boxed',this)">
+            <div class="tpl-thumb" style="background:white;border:1px solid #e5e7eb;display:flex;flex-direction:column;">
+              <div style="background:#f8fafc;padding:4px;border-bottom:3px solid #0f172a;display:flex;justify-content:space-between;align-items:start;">
+                <div><div style="height:6px;background:#0f172a;border-radius:1px;width:55px;margin-bottom:2px;"></div></div>
+                <div style="background:#0f172a;border-radius:3px;width:28px;height:16px;"></div>
+              </div>
+              <div style="flex:1;padding:3px;display:grid;grid-template-columns:1fr 35%;gap:3px;">
+                <div><div style="background:#f1f5f9;border-radius:3px;padding:2px;height:10px;margin-bottom:2px;"></div></div>
+                <div><div style="background:#f1f5f9;border-radius:3px;padding:2px;height:10px;"></div></div>
+              </div>
+            </div>
+            <span>Boxed</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-nature',this)">
+            <div class="tpl-thumb" style="display:flex;flex-direction:column;">
+              <div style="background:linear-gradient(135deg,#1a2e05,#365314);padding:5px;">
+                <div style="height:6px;background:white;border-radius:1px;width:70%;margin-bottom:2px;"></div>
+                <div style="height:3px;background:#86efac;border-radius:1px;width:45%;"></div>
+              </div>
+              <div style="flex:1;display:flex;">
+                <div style="width:34%;background:#f0fdf4;border-right:3px solid #86efac;padding:2px;"></div>
+                <div style="flex:1;padding:2px;"></div>
+              </div>
+            </div>
+            <span>Nature</span>
+          </div>
+
+          <div class="tpl-opt" onclick="setTemplate('t-splitbold',this)">
+            <div class="tpl-thumb" style="display:flex;">
+              <div style="width:40%;background:linear-gradient(180deg,#312e81,#4338ca);padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);"></div>
+                <div style="height:3px;background:white;border-radius:1px;width:70%;"></div>
+                <div style="height:2px;background:#a5b4fc;border-radius:1px;width:50%;"></div>
+              </div>
+              <div style="flex:1;padding:4px;background:white;">
+                <div style="height:2px;background:#312e81;width:80%;border-radius:1px;margin-bottom:3px;"></div>
+                <div style="height:2px;background:#e5e7eb;width:90%;border-radius:1px;margin-bottom:2px;"></div>
+                <div style="height:2px;background:#e5e7eb;width:75%;border-radius:1px;"></div>
+              </div>
+            </div>
+            <span>Split Bold</span>
+          </div>
+
+        </div><!-- /tpl-grid -->
+      </div>
+
+    </div><!-- /form-body -->
+
+    <div class="download-bar">
+      <div class="dl-row">
+        <button class="dl-pdf" onclick="window.print()">⬇ PDF Download</button>
+        <button class="dl-word" onclick="downloadWord()">⬇ Word Download</button>
+      </div>
+      <p class="free-note">Free forever · No watermark · No account required</p>
+    </div>
+  </div>
+
+  <!-- ── PREVIEW PANEL ── -->
+  <div class="preview-panel">
+    <div class="preview-bar">
+      <p>📄 Live Preview</p>
+      <div class="preview-actions">
+        <button class="pv-pdf" onclick="window.print()">⬇ PDF</button>
+        <button class="pv-word" onclick="downloadWord()">⬇ Word</button>
+      </div>
+    </div>
+
+    <!-- CV PAPER — JS renders the appropriate template layout -->
+    <div class="cv-paper t-executive" id="cv-paper">
+      <div id="cv-render"></div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <strong>CVCraft</strong> — Free Professional CV Builder
+  <div class="footer-links">
+    <a href="#">Templates</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+  </div>
+  <p style="margin-top:10px;font-size:0.7rem;">© 2025 CVCraft. Build great CVs, land great jobs.</p>
+</footer>
+
+<script>
+let currentTemplate = 't-executive';
+
+/* ── DATA GETTERS ── */
+function getData() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const name  = (fname+' '+lname).trim() || 'Your Full Name';
+  const init  = ((fname[0]||'')+(lname[0]||'')).toUpperCase() || 'JC';
+  const title   = document.getElementById('jobtitle').value  || 'Your Job Title';
+  const email   = document.getElementById('email').value;
+  const phone   = document.getElementById('phone').value;
+  const city    = document.getElementById('city').value;
+  const linkedin= document.getElementById('linkedin').value;
+  const website = document.getElementById('website').value;
+  const summary = document.getElementById('summary').value;
+
+  const langs = document.getElementById('languages').value.split(',').map(l=>l.trim()).filter(Boolean);
+
+  let skills = [];
+  document.querySelectorAll('#skill-entries .entry-card').forEach(c=>{
+    const n=c.querySelector('.skill-name')?.value||'';
+    const lv=Math.min(parseInt(c.querySelector('.skill-level')?.value)||50,100);
+    if(n) skills.push({n,lv});
+  });
+
+  let exps = [];
+  document.querySelectorAll('#exp-entries .entry-card').forEach(c=>{
+    const co=c.querySelector('.exp-company')?.value||'';
+    const role=c.querySelector('.exp-role')?.value||'';
+    const s=c.querySelector('.exp-start')?.value||'';
+    const e=c.querySelector('.exp-end')?.value||'';
+    const desc=c.querySelector('.exp-desc')?.value||'';
+    if(role||co) exps.push({co,role,s,e,desc});
+  });
+
+  let edus = [];
+  document.querySelectorAll('#edu-entries .entry-card').forEach(c=>{
+    const sc=c.querySelector('.edu-school')?.value||'';
+    const deg=c.querySelector('.edu-degree')?.value||'';
+    const s=c.querySelector('.edu-start')?.value||'';
+    const e=c.querySelector('.edu-end')?.value||'';
+    if(sc||deg) edus.push({sc,deg,s,e});
+  });
+
+  return {name,init,title,email,phone,city,linkedin,website,summary,langs,skills,exps,edus};
+}
+
+/* ── HTML BUILDERS ── */
+
+// Only renders a CV section (heading + content) if content is non-empty
+function sec(titleHTML, content, extraClass='') {
+  if (!content || !content.trim()) return '';
+  return `<div class="cv-sec"><div class="cv-sec-title${extraClass? ' '+extraClass:''}">${titleHTML}</div>${content}</div>`;
+}
+
+// Same but for boxed template
+function secBox(titleHTML, content) {
+  if (!content || !content.trim()) return '';
+  return `<div class="cv-sec-box"><div class="cv-sec-title">${titleHTML}</div>${content}</div>`;
+}
+
+function summaryBlock(summary) {
+  return summary.trim() ? `<div class="cv-summary-text">${summary}</div>` : '';
+}
+
+function skillBars(skills, fillClass='') {
+  if(!skills.length) return '';
+  return skills.map(sk=>`<div class="cv-skill-item"><div class="cv-skill-name">${sk.n}</div><div class="skill-track"><div class="skill-fill${fillClass}" style="width:${sk.lv}%"></div></div></div>`).join('');
+}
+function skillTags(skills) {
+  return skills.map(sk=>`<span class="skill-tag">${sk.n}</span>`).join('');
+}
+function langList(langs) {
+  if(!langs.length) return '';
+  return langs.map(l=>{const p=l.split('(');const n=p[0].trim();const lv=p[1]?p[1].replace(')','').trim():'';return`<div class="cv-lang-item"><span>${n}</span><span class="cv-lang-level">${lv}</span></div>`;}).join('');
+}
+function expList(exps) {
+  if(!exps.length) return '';
+  return exps.map(ex=>`<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-role">${ex.role}</span><span class="cv-entry-date">${ex.s}${ex.e?' – '+ex.e:''}</span></div><div class="cv-entry-org">${ex.co}</div><div class="cv-entry-desc">${ex.desc}</div></div>`).join('');
+}
+function eduList(edus) {
+  if(!edus.length) return '';
+  return edus.map(ed=>`<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-role">${ed.deg}</span><span class="cv-entry-date">${ed.s}${ed.e?' – '+ed.e:''}</span></div><div class="cv-entry-org">${ed.sc}</div></div>`).join('');
+}
+function contacts(d,sep='·') {
+  return [d.email,d.phone,d.city,d.linkedin,d.website].filter(Boolean).map(v=>`<span>${v}</span>`).join(`<span style="opacity:0.4"> ${sep} </span>`);
+}
+
+/* ── TEMPLATE RENDERERS ── */
+const renderers = {
+
+  't-executive': d=>`
+    <div class="cv-layout">
+      <div class="cv-sidebar">
+        <div class="cv-sidebar-top">
+          <div class="cv-fullname">${d.name}</div>
+          <div class="cv-jobtitle">${d.title}</div>
+          <div class="cv-contacts">${[d.email,d.phone,d.city,d.linkedin,d.website].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+        </div>
+        <div class="cv-sidebar-body">
+          ${sec('Skills', skillBars(d.skills), 'side')}
+          ${sec('Languages', langList(d.langs), 'side')}
+        </div>
+      </div>
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+    </div>`,
+
+  't-stripe': d=>`
+    <div class="cv-topbar"></div>
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary), 'main')}
+        ${sec('Experience', expList(d.exps), 'main')}
+        ${sec('Education', eduList(d.edus), 'main')}
+      </div>
+      <div class="cv-right-col">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+      </div>
+    </div>`,
+
+  't-editorial': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d,'|')}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-aside">
+        ${sec('Skills', skillBars(d.skills), 'side')}
+        ${sec('Languages', langList(d.langs), 'side')}
+        ${d.website ? sec('Web', `<div style="font-size:0.73rem;color:#555">${d.website}</div>`, 'side') : ''}
+      </div>
+    </div>`,
+
+  't-minimal': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      ${sec('Profile', summaryBlock(d.summary))}
+      ${sec('Experience', expList(d.exps))}
+      ${sec('Education', eduList(d.edus))}
+      ${d.skills.length ? sec('Skills', `<div style="display:flex;flex-wrap:wrap;gap:6px">${d.skills.map(s=>`<span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:3px;font-size:0.72rem;color:#374151">${s.n}</span>`).join('')}</div>`) : ''}
+      ${sec('Languages', langList(d.langs))}
+    </div>`,
+
+  't-bold': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+      </div>
+    </div>`,
+
+  't-timeline': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills), 'side')}
+        ${sec('Languages', langList(d.langs), 'side')}
+        ${d.edus.length ? sec('Education', d.edus.map(ed=>`<div style="font-size:0.74rem;margin-bottom:8px"><strong style="color:#1e40af;display:block">${ed.deg}</strong><span style="color:#555">${ed.sc}</span><span style="color:#94a3b8;font-size:0.68rem;display:block">${ed.s}${ed.e?' – '+ed.e:''}</span></div>`).join(''), 'side') : ''}
+      </div>
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', d.exps.map(ex=>`<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-role">${ex.role}</span><span class="cv-entry-date">${ex.s}${ex.e?' – '+ex.e:''}</span></div><div class="cv-entry-org">${ex.co}</div><div class="cv-entry-desc">${ex.desc}</div></div>`).join(''))}
+      </div>
+    </div>`,
+
+  't-infographic': d=>`
+    <div class="cv-head">
+      <div>
+        <div class="cv-fullname">${d.name}</div>
+        <div class="cv-jobtitle">${d.title}</div>
+        <div class="cv-contacts">${[d.email,d.phone,d.city].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+      </div>
+      <div class="cv-initials">${d.init}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${d.skills.length ? sec('Skills', `<div>${skillTags(d.skills)}</div>`) : ''}
+        ${d.skills.length ? sec('Proficiency', skillBars(d.skills)) : ''}
+        ${sec('Languages', langList(d.langs))}
+      </div>
+    </div>`,
+
+  't-classic': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d,'|')}</div>
+    </div>
+    <div class="cv-body">
+      ${sec('Professional Summary', summaryBlock(d.summary))}
+      ${sec('Work Experience', expList(d.exps))}
+      <div class="cv-2col">
+        <div>${sec('Education', eduList(d.edus))}</div>
+        <div>${(d.skills.length || d.langs.length) ? `<div class="cv-sec"><div class="cv-sec-title">Skills &amp; Languages</div>${skillBars(d.skills)}${d.skills.length && d.langs.length ? '<div style="margin-top:8px">' : ''}${langList(d.langs)}${d.skills.length && d.langs.length ? '</div>' : ''}</div>` : ''}</div>
+      </div>
+    </div>`,
+
+  't-gradside': d=>`
+    <div class="cv-layout">
+      <div class="cv-main-col">
+        <div class="cv-head">
+          <div class="cv-fullname">${d.name}</div>
+          <div class="cv-jobtitle">${d.title}</div>
+          <div class="cv-contacts">${contacts(d)}</div>
+        </div>
+        <div class="cv-main">
+          ${sec('Profile', summaryBlock(d.summary))}
+          ${sec('Experience', expList(d.exps))}
+          ${sec('Education', eduList(d.edus))}
+        </div>
+      </div>
+      <div class="cv-side">
+        ${d.skills.length ? `<div class="cv-sec"><div class="cv-sec-title side">Skills</div>${d.skills.map(sk=>`<div><div class="side-skill-name">${sk.n}</div><div class="side-skill-track"><div class="side-skill-fill" style="width:${sk.lv}%"></div></div></div>`).join('')}</div>` : ''}
+        ${d.langs.length ? `<div class="cv-sec"><div class="cv-sec-title side">Languages</div>${d.langs.map(l=>{const p=l.split('(');return`<div class="side-lang">${p[0].trim()}${p[1]?' <span style="opacity:0.6;font-size:0.68rem">('+p[1]:''}</div>`;}).join('')}</div>` : ''}
+        ${[d.email,d.phone,d.linkedin,d.website].filter(Boolean).length ? `<div class="cv-sec"><div class="cv-sec-title side">Contact</div>${[d.email,d.phone,d.linkedin,d.website].filter(Boolean).map(v=>`<div class="side-contact">${v}</div>`).join('')}</div>` : ''}
+      </div>
+    </div>`,
+
+  't-accentline': d=>`
+    <div class="cv-layout">
+      <div class="cv-accent-bar"></div>
+      <div class="cv-content">
+        <div class="cv-head">
+          <div class="cv-fullname">${d.name}</div>
+          <div class="cv-jobtitle">${d.title}</div>
+          <div class="cv-contacts">${contacts(d)}</div>
+        </div>
+        <div class="cv-body">
+          <div class="cv-main">
+            ${sec('Profile', summaryBlock(d.summary))}
+            ${sec('Experience', expList(d.exps))}
+            ${sec('Education', eduList(d.edus))}
+          </div>
+          <div class="cv-side">
+            ${sec('Skills', skillBars(d.skills))}
+            ${sec('Languages', langList(d.langs))}
+          </div>
+        </div>
+      </div>
+    </div>`,
+
+  't-corporate': d=>`
+    <div class="cv-head-top">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+    </div>
+    <div class="cv-head-bot">
+      <div class="cv-contacts">${contacts(d,'|')}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Executive Summary', summaryBlock(d.summary))}
+        ${sec('Professional Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${sec('Core Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+        ${d.linkedin ? sec('LinkedIn', `<div style="font-size:0.72rem;color:#64748b;word-break:break-all">${d.linkedin}</div>`) : ''}
+      </div>
+    </div>`,
+
+  't-creative': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('About Me', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills), 'side')}
+        ${sec('Languages', langList(d.langs), 'side')}
+        ${d.website ? sec('Portfolio', `<div style="font-size:0.72rem;color:#92400e">${d.website}</div>`, 'side') : ''}
+      </div>
+    </div>`,
+
+  't-mono': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-side">
+        ${d.skills.length ? `<div class="cv-sec"><div class="cv-sec-title">skills[]</div>${d.skills.map(sk=>`<div class="cv-skill-item"><div class="skill-name-text">${sk.n}</div><div class="skill-track"><div class="skill-fill" style="width:${sk.lv}%"></div></div></div>`).join('')}</div>` : ''}
+        ${d.langs.length ? `<div class="cv-sec"><div class="cv-sec-title">languages[]</div>${d.langs.map(l=>{const p=l.split('(');return`<div class="cv-lang-txt">${p[0].trim()}${p[1]?' // '+p[1].replace(')',''):''};</div>`;}).join('')}</div>` : ''}
+        ${[d.email,d.phone,d.city,d.linkedin].filter(Boolean).length ? `<div class="cv-sec"><div class="cv-sec-title">contact{}</div>${[d.email,d.phone,d.city,d.linkedin].filter(Boolean).map(v=>`<div class="cv-contact-txt">${v}</div>`).join('')}</div>` : ''}
+      </div>
+      <div class="cv-main">
+        ${d.summary.trim() ? `<div class="cv-sec"><div class="cv-sec-title main">/* Profile */</div><div class="cv-summary-text">${d.summary}</div></div>` : ''}
+        ${d.exps.length ? `<div class="cv-sec"><div class="cv-sec-title main">/* Experience */</div>${expList(d.exps)}</div>` : ''}
+        ${d.edus.length ? `<div class="cv-sec"><div class="cv-sec-title main">/* Education */</div>${eduList(d.edus)}</div>` : ''}
+      </div>
+    </div>`,
+
+  't-elegant': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-divider"></div>
+      <div class="cv-contacts">${contacts(d,'·')}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills), 'side')}
+        ${sec('Languages', langList(d.langs), 'side')}
+        ${d.website ? sec('Portfolio', `<div style="font-size:0.72rem;color:#92400e">${d.website}</div>`, 'side') : ''}
+      </div>
+    </div>`,
+
+  't-compact': d=>`
+    <div class="cv-head">
+      <div class="cv-head-row">
+        <div><div class="cv-fullname">${d.name}</div><div class="cv-jobtitle">${d.title}</div></div>
+        <div class="cv-contacts">${[d.email,d.phone,d.city].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+        ${d.edus.length ? `<div class="cv-sec"><div class="cv-sec-title">Education</div>${d.edus.map(ed=>`<div style="font-size:0.72rem;margin-bottom:6px"><strong style="color:#1e3a8a;display:block;font-size:0.68rem">${ed.deg}</strong><span style="color:#555;font-size:0.66rem">${ed.sc}</span></div>`).join('')}</div>` : ''}
+      </div>
+      <div class="cv-main">
+        ${sec('Summary', d.summary.trim() ? `<div class="cv-summary-text" style="font-size:0.72rem">${d.summary}</div>` : '')}
+        ${sec('Experience', expList(d.exps))}
+      </div>
+    </div>`,
+
+  't-pastel': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${sec('About', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+      </div>
+    </div>`,
+
+  't-horizon': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+    </div>
+    <div class="cv-strip">${[d.email,d.phone,d.city,d.linkedin].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+    <div class="cv-body">
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+      </div>
+    </div>`,
+
+  't-boxed': d=>`
+    <div class="cv-head">
+      <div class="cv-head-row">
+        <div><div class="cv-fullname">${d.name}</div><div class="cv-jobtitle">${d.title}</div></div>
+        <div class="cv-contacts-box">${[d.email,d.phone,d.city].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-main">
+        ${secBox('Profile', summaryBlock(d.summary))}
+        ${secBox('Experience', expList(d.exps))}
+        ${secBox('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-side">
+        ${secBox('Skills', skillBars(d.skills))}
+        ${secBox('Languages', langList(d.langs))}
+      </div>
+    </div>`,
+
+  't-nature': d=>`
+    <div class="cv-head">
+      <div class="cv-fullname">${d.name}</div>
+      <div class="cv-jobtitle">${d.title}</div>
+      <div class="cv-contacts">${contacts(d)}</div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-side">
+        ${sec('Skills', skillBars(d.skills))}
+        ${sec('Languages', langList(d.langs))}
+        ${sec('Education', eduList(d.edus))}
+      </div>
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary))}
+        ${sec('Experience', expList(d.exps))}
+      </div>
+    </div>`,
+
+  't-splitbold': d=>`
+    <div class="cv-layout">
+      <div class="cv-panel">
+        <div class="cv-initials-badge">${d.init}</div>
+        <div class="cv-fullname">${d.name}</div>
+        <div class="cv-jobtitle">${d.title}</div>
+        <div class="cv-contacts-list">${[d.email,d.phone,d.city,d.linkedin,d.website].filter(Boolean).map(v=>`<span>${v}</span>`).join('')}</div>
+        ${d.skills.length ? `<div style="margin-top:18px"><div class="cv-sec-title">Skills</div>${d.skills.map(sk=>`<div class="cv-skill-item"><div style="font-size:0.72rem;color:rgba(255,255,255,0.85);margin-bottom:3px">${sk.n}</div><div class="skill-track" style="background:rgba(255,255,255,0.15)"><div class="skill-fill" style="width:${sk.lv}%"></div></div></div>`).join('')}</div>` : ''}
+        ${d.langs.length ? `<div style="margin-top:12px"><div class="cv-sec-title">Languages</div>${d.langs.map(l=>{const p=l.split('(');return`<div style="font-size:0.72rem;color:#c7d2fe;margin-bottom:4px">${p[0].trim()}</div>`;}).join('')}</div>` : ''}
+      </div>
+      <div class="cv-main">
+        ${sec('Profile', summaryBlock(d.summary), 'main')}
+        ${sec('Experience', expList(d.exps), 'main')}
+        ${sec('Education', eduList(d.edus), 'main')}
+      </div>
+    </div>`
+};
+
+/* ── RENDER ENGINE ── */
+function updatePreview() {
+  const d = getData();
+  const render = renderers[currentTemplate];
+  if (render) {
+    document.getElementById('cv-render').innerHTML = render(d);
+  }
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function setTemplate(tpl, el) {
+  document.querySelectorAll('.tpl-opt').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  const paper = document.getElementById('cv-paper');
+  paper.className = 'cv-paper '+tpl;
+  currentTemplate = tpl;
+  updatePreview();
+}
+
+function addEduEntry() {
+  const d=document.createElement('div');d.className='entry-card';
+  d.innerHTML=`<button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+    <div class="form-group"><label>Institution</label><input type="text" class="edu-school" placeholder="University name" oninput="updatePreview()"></div>
+    <div class="form-group"><label>Degree &amp; Field</label><input type="text" class="edu-degree" placeholder="B.Sc. Computer Science" oninput="updatePreview()"></div>
+    <div class="form-row"><div class="form-group"><label>Start</label><input type="text" class="edu-start" placeholder="2016" oninput="updatePreview()"></div><div class="form-group"><label>End</label><input type="text" class="edu-end" placeholder="2020" oninput="updatePreview()"></div></div>`;
+  document.getElementById('edu-entries').appendChild(d);
+}
+
+function addExpEntry() {
+  const d=document.createElement('div');d.className='entry-card';
+  d.innerHTML=`<button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+    <div class="form-group"><label>Company</label><input type="text" class="exp-company" placeholder="Company name" oninput="updatePreview()"></div>
+    <div class="form-group"><label>Job Title</label><input type="text" class="exp-role" placeholder="Your role" oninput="updatePreview()"></div>
+    <div class="form-row"><div class="form-group"><label>Start</label><input type="text" class="exp-start" placeholder="Jan 2022" oninput="updatePreview()"></div><div class="form-group"><label>End</label><input type="text" class="exp-end" placeholder="Present" oninput="updatePreview()"></div></div>
+    <div class="form-group"><label>Description</label><textarea class="exp-desc" oninput="updatePreview()" placeholder="Key responsibilities..."></textarea></div>`;
+  document.getElementById('exp-entries').appendChild(d);
+}
+
+function addSkillEntry() {
+  const d=document.createElement('div');d.className='entry-card';
+  d.innerHTML=`<button class="remove-btn" onclick="this.parentElement.remove();updatePreview()">✕</button>
+    <div class="form-row"><div class="form-group"><label>Skill</label><input type="text" class="skill-name" placeholder="e.g. JavaScript" oninput="updatePreview()"></div><div class="form-group"><label>Level (0–100)</label><input type="number" class="skill-level" placeholder="75" min="10" max="100" oninput="updatePreview()"></div></div>`;
+  document.getElementById('skill-entries').appendChild(d);
+}
+
+/* ── WORD DOWNLOAD ── */
+function downloadWord() {
+  const d=getData();
+  let skillsRows=d.skills.map(sk=>`<w:tr><w:tc><w:p><w:r><w:t>${sk.n}</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>${sk.lv}%</w:t></w:r></w:p></w:tc></w:tr>`).join('');
+  let expContent=d.exps.map(ex=>`<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>${ex.role} — ${ex.co}  (${ex.s}${ex.e?' – '+ex.e:''})</w:t></w:r></w:p><w:p><w:r><w:t>${ex.desc}</w:t></w:r></w:p><w:p></w:p>`).join('');
+  let eduContent=d.edus.map(ed=>`<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>${ed.deg}</w:t></w:r><w:r><w:t>  |  ${ed.sc}  (${ed.s}${ed.e?' – '+ed.e:''})</w:t></w:r></w:p>`).join('');
+  let langContent=d.langs.map(l=>`<w:p><w:r><w:t>• ${l}</w:t></w:r></w:p>`).join('');
+  const docx=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><?mso-application progid="Word.Document"?><w:wordDocument xmlns:w="http://schemas.microsoft.com/office/word/2003/wordml"><w:body>
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="52"/></w:rPr><w:t>${d.name}</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/><w:color w:val="666666"/></w:rPr><w:t>${d.title}</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>${[d.email,d.phone,d.city,d.linkedin,d.website].filter(Boolean).join('  |  ')}</w:t></w:r></w:p>
+<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="1e2d3d"/></w:pBdr></w:pPr></w:p>
+<w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1e2d3d"/></w:rPr><w:t>PROFESSIONAL SUMMARY</w:t></w:r></w:p>
+<w:p><w:r><w:t>${d.summary}</w:t></w:r></w:p><w:p></w:p>
+<w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1e2d3d"/></w:rPr><w:t>WORK EXPERIENCE</w:t></w:r></w:p>${expContent}
+<w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1e2d3d"/></w:rPr><w:t>EDUCATION</w:t></w:r></w:p>${eduContent}<w:p></w:p>
+<w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1e2d3d"/></w:rPr><w:t>SKILLS</w:t></w:r></w:p>
+<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/></w:tblPr>${skillsRows}</w:tbl><w:p></w:p>
+<w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="1e2d3d"/></w:rPr><w:t>LANGUAGES</w:t></w:r></w:p>${langContent}
+</w:body></w:wordDocument>`;
+  const blob=new Blob([docx],{type:'application/msword'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=(d.name.replace(/\s+/g,'-')||'CV')+'-CVCraft.doc';
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+// Init
+updatePreview();
+</script>
+</body>
+</html>
